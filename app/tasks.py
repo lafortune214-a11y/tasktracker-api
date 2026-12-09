@@ -11,7 +11,18 @@ _ids = count(1)
 
 @bp.get("")
 def list_tasks():
-    return jsonify(list(_tasks.values()))
+    done = request.args.get("done")
+
+    if done is None:
+        tasks = list(_tasks.values())
+    elif done == "true":
+        tasks = [task for task in _tasks.values() if task["done"] is True]
+    elif done == "false":
+        tasks = [task for task in _tasks.values() if task["done"] is False]
+    else:
+        abort(400, description="done must be 'true' or 'false'")
+
+    return jsonify(tasks)
 
 
 @bp.post("")
@@ -30,3 +41,12 @@ def complete_task(task_id: int):
     task = _tasks.get(task_id) or abort(404)
     task["done"] = True
     return jsonify(task)
+
+
+@bp.delete("/<int:task_id>")
+def delete_task(task_id: int):
+    if task_id not in _tasks:
+        abort(404, description=f"task {task_id} not found")
+
+    del _tasks[task_id]
+    return "", 204
