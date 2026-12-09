@@ -14,11 +14,17 @@
    comment, then merges with "Create a merge commit" and deletes the
    branch. Never push to main directly.
 
-## Definition of done
-<!-- TODO 3 (Task 3) -- agree this list with your partner during the
-     planning meeting, then commit it. A story is done only when every box is ticked.
-     Write at least six criteria. Think about: acceptance criteria, tests,
-     lint, review, resolved conversations, documentation, merge and board. -->
+## Definition of Done
 
-- [ ] ...
-- [ ] ...
+A task is considered complete only when all the following criteria are satisfied:
+
+- [ ] All acceptance criteria for the task have been implemented.
+- [ ] The feature works correctly as expected.
+- [ ] Relevant automated tests have been written and pass successfully.
+- [ ] The code follows the project's coding standards.
+- [ ] The changes have been reviewed and feedback addressed.
+- [ ] All review conversations have been resolved.
+- [ ] Relevant documentation has been updated.
+- [ ] The changes have been merged and the project board updated to Done.
+
+
