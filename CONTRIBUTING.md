@@ -18,13 +18,11 @@
 
 A task is considered complete only when all the following criteria are satisfied:
 
-- [ ] All acceptance criteria for the task have been implemented.
-- [ ] The feature works correctly as expected.
-- [ ] Relevant automated tests have been written and pass successfully.
-- [ ] The code follows the project's coding standards.
-- [ ] The changes have been reviewed and feedback addressed.
-- [ ] All review conversations have been resolved.
-- [ ] Relevant documentation has been updated.
-- [ ] The changes have been merged and the project board updated to Done.
-
-
+- [ ] All acceptance criteria are implemented and verified.
+- [ ] The application runs without errors.
+- [ ] All automated tests pass successfully.
+- [ ] New features include appropriate test coverage.
+- [ ] Code follows the project's formatting and naming conventions.
+- [ ] API endpoints return the correct HTTP status codes.
+- [ ] Documentation is updated when features change.
+- [ ] Changes are reviewed before merging.
