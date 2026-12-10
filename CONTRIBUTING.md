@@ -14,7 +14,7 @@
    comment, then merges with "Create a merge commit" and deletes the
    branch. Never push to main directly.
 
-## Definition of Done
+## Definition of done
 
 A task is considered complete only when all the following criteria are satisfied:
 
