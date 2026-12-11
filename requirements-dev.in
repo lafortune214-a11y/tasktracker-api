@@ -3,7 +3,7 @@
 # red overnight.
 #
 # TODO 4 (Task 5): add the two security tools, pinned exactly:
-#         bandit==1.7.10      SAST, the static analysis of app/
+#         bandit==1.9.4      SAST, the static analysis of app/
 #         pip-audit==2.7.3    SCA, the advisories of the dependencies
 #         Then recompile the lock file with `make lock` and commit BOTH
 #         files. This is the TP3 workflow; do not append the pins to
@@ -25,5 +25,5 @@ black==24.8.0
 pre-commit==4.0.1
 pip-tools==7.6.1
 build==1.2.2
-bandit==1.7.10
+bandit==1.9.4
 pip-audit==2.7.3
