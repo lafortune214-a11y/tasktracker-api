@@ -1,30 +1,39 @@
-.PHONY: help install run test lint format clean
+.PHONY: help install run test lint format lock build clean
 PY  := .venv/bin/python
 PIP := .venv/bin/pip
 
-help:               ## show this help
-	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) \
-		| awk 'BEGIN {FS = ":.*?## "} {printf "  \033[36m%-10s\033[0m %s\n", $$1, $$2}'
+help: ## show this help
+	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "} {printf "  %-10s %s\n", $$1, $$2}'
 
-install:            ## create the venv and install runtime + dev dependencies
+install: ## install dependencies and the project
 	test -d .venv || python3.12 -m venv .venv
 	$(PIP) install --quiet --upgrade pip
 	$(PIP) install --quiet -r requirements.txt -r requirements-dev.txt
+	$(PIP) install -e .
 
-run:                ## start the development server
+run: ## start the development server
 	.venv/bin/flask --app app run --debug
 
-test:               ## run the test suite (TP3)
-	$(PY) -m pytest -q
+test: ## run tests with an 80 percent coverage gate
+	$(PY) -m pytest -q --cov=app --cov-report=term-missing --cov-fail-under=80
 
-lint:               ## static checks (TP3)
+lint: ## run static quality checks
 	.venv/bin/ruff check app tests
 	.venv/bin/black --check app tests
 
-format:             ## rewrite files to the house style
+format: ## format source and tests
 	.venv/bin/black app tests
 	.venv/bin/ruff check --fix app tests
 
-clean:              ## remove the venv and all caches
-	rm -rf .venv .pytest_cache .ruff_cache .coverage
+lock: ## compile pinned dependency files
+	.venv/bin/pip-compile --strip-extras -o requirements.txt requirements.in
+	.venv/bin/pip-compile --strip-extras -o requirements-dev.txt requirements-dev.in
+
+build: lint test ## check quality and build a wheel
+	rm -rf dist build *.egg-info
+	$(PY) -m build --wheel
+	ls -l dist/
+
+clean: ## remove virtual environment, caches and build output
+	rm -rf .venv .pytest_cache .ruff_cache .coverage dist build *.egg-info
 	find . -name __pycache__ -type d -exec rm -rf {} +
