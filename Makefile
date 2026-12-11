@@ -1,5 +1,7 @@
-.PHONY: help install run test lint format lock build sast audit ci clean
+.PHONY: help install run test lint format lock build sast audit ci image up down logs scan clean
 
+IMAGE ?= tasktracker-api
+TAG ?= dev
 PY  := .venv/bin/python
 PIP := .venv/bin/pip
 
@@ -43,6 +45,20 @@ audit: ## audit runtime dependencies for known vulnerabilities
 
 ci: lint test sast audit ## run all local CI checks
 
+image: ## build the production Docker image
+	docker build --build-arg APP_VERSION=$(TAG) -t $(IMAGE):$(TAG) .
+
+up: ## start the Docker Compose stack in the background
+	docker compose -f compose.yaml up -d --build
+
+down: ## stop the Docker Compose stack but keep the volume
+	docker compose -f compose.yaml down
+
+logs: ## follow the API service logs
+	docker compose -f compose.yaml logs -f api
+
+scan: ## scan the Docker image for HIGH and CRITICAL vulnerabilities
+	trivy image --severity HIGH,CRITICAL $(IMAGE):$(TAG)
 clean: ## remove virtual environment, caches and build output
 	rm -rf .venv .pytest_cache .ruff_cache .coverage coverage.xml dist build *.egg-info
 	find . -name __pycache__ -type d -exec rm -rf {} +

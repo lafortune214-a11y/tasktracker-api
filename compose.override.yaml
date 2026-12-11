@@ -1,0 +1,22 @@
+# Task 8, challenge B -- DEVELOPMENT ONLY.
+#
+# Compose merges this file into compose.yaml automatically, so plain
+# `docker compose up -d` gives you the Flask development server with the
+# debugger and a bind mount: editing app/*.py on the host reloads the
+# server in the container, with no rebuild.
+#
+# It must never run in production: the Werkzeug debugger executes
+# arbitrary code through its console, the reloader and the single-threaded
+# server do not survive load, and the bind mount replaces the audited
+# image content by whatever is on the host.
+#
+# Production (and Checkpoint 5.2) therefore ignores this file:
+#     docker compose -f compose.yaml up -d
+services:
+  api:
+    command: ["flask", "--app", "app", "run", "--debug",
+              "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      LOG_LEVEL: DEBUG
+    volumes:
+      - ./app:/home/app/app      # edit on the host, reload in the container

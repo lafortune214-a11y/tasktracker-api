@@ -1,0 +1,13 @@
+# Accepted vulnerabilities (TP5, Task 6).
+#
+# One identifier per line, each with a comment that says WHY the risk is
+# accepted, who accepted it and when it must be reviewed again. Only
+# findings with no fixed version belong here; everything fixable is fixed
+# by rebuilding the base image or by raising a pin in requirements.in.
+#
+# Example (delete it, keep the shape):
+#   # CVE-2024-00000 glibc, no fix in Debian bookworm as of 2026-11-02;
+#   # not reachable from the API (no setuid binary, no local user).
+#   # Reviewed by: partner A + partner B. Next review: next release.
+#
+# Nothing is accepted at the moment.

@@ -1,0 +1,40 @@
+# TP5, Task 2 -- what must never reach the build context.
+
+# Git metadata and workflows
+.git
+.github
+
+# Local virtual environments
+.venv
+venv
+env
+
+# Python and tool caches
+__pycache__
+*.py[cod]
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.cache
+
+# Coverage output
+.coverage
+.coverage.*
+htmlcov
+coverage.xml
+
+# Build artefacts
+build
+dist
+*.egg-info
+
+# Tests and documentation
+tests
+docs
+
+# Environment secrets
+.env
+.env.*
+
+# Unnecessary Dockerfile
+Dockerfile.naive

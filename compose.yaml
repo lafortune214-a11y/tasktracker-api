@@ -1,0 +1,36 @@
+# TP5, Task 5 -- Complete application stack
+
+name: tasktracker
+
+services:
+
+  # TODO 7: PostgreSQL database
+  db:
+    image: postgres:16-alpine
+    env_file:
+      - .env
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # TODO 8: TaskTracker API
+  api:
+    build: .
+    image: tasktracker-api:${APP_VERSION:-dev}
+    env_file:
+      - .env
+    environment:
+      WEB_CONCURRENCY: "2"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+# TODO 9: Persistent database storage
+volumes:
+  pgdata:
