@@ -19,7 +19,7 @@
 # `requests==2.19.1` pin of Task 6(b).
 -c requirements.txt
 pytest==8.3.3
-pytest-cov==5.0.0
+pytest-cov==7.1.0
 ruff==0.6.9
 black==24.8.0
 pre-commit==4.0.1
