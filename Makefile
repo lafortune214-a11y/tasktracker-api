@@ -1,4 +1,5 @@
-.PHONY: help install run test lint format lock build clean
+.PHONY: help install run test lint format lock build sast audit ci clean
+
 PY  := .venv/bin/python
 PIP := .venv/bin/pip
 
@@ -34,6 +35,14 @@ build: lint test ## check quality and build a wheel
 	$(PY) -m build --wheel
 	ls -l dist/
 
+sast: ## scan application source code for security issues
+	.venv/bin/bandit -r app -ll
+
+audit: ## audit runtime dependencies for known vulnerabilities
+	.venv/bin/pip-audit -r requirements.txt
+
+ci: lint test sast audit ## run all local CI checks
+
 clean: ## remove virtual environment, caches and build output
-	rm -rf .venv .pytest_cache .ruff_cache .coverage dist build *.egg-info
+	rm -rf .venv .pytest_cache .ruff_cache .coverage coverage.xml dist build *.egg-info
 	find . -name __pycache__ -type d -exec rm -rf {} +

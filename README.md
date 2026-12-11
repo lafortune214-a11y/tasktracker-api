@@ -69,3 +69,83 @@ docs/reports/  your lab reports, one Markdown file per TP
 ## Licence
 
 Coursework. Not for production use.
+# TaskTracker API
+
+[![CI](https://github.com/lafortune214-a11y/tasktracker-api/actions/workflows/ci.yml/badge.svg)](https://github.com/lafortune214-a11y/tasktracker-api/actions/workflows/ci.yml)
+
+## Overview
+
+TaskTracker API is a Flask-based REST API for managing tasks. It allows users to create, retrieve, update, and delete tasks.
+
+## Technologies Used
+
+- Python
+- Flask
+- SQLite
+- Pytest
+- Git and GitHub
+- GitHub Actions
+
+## Features
+
+- Create and manage tasks.
+- Retrieve tasks.
+- Filter tasks by completion status.
+- Delete tasks.
+- Automated testing and code quality checks.
+- Security scanning using Bandit and pip-audit.
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/lafortune214-a11y/tasktracker-api.git
+cd tasktracker-api
+```
+
+Create and activate a virtual environment:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt -r requirements-dev.txt
+```
+
+## Running the Application
+
+```bash
+flask --app app run --debug
+```
+
+## Running Tests
+
+```bash
+make test
+```
+
+## Code Quality and Security
+
+```bash
+make lint
+make sast
+make audit
+make ci
+```
+
+## Continuous Integration
+
+GitHub Actions automatically runs:
+
+- Code quality checks using Ruff and Black.
+- Tests with Python 3.11 and 3.12.
+- Coverage reporting and artifact uploads.
+- Static Application Security Testing (Bandit).
+- Software Composition Analysis (pip-audit).
+
+Dependabot checks Python dependencies and GitHub Actions for updates.

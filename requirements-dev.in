@@ -1,3 +1,22 @@
+# Development dependencies, compiled into requirements-dev.txt by
+# `make lock`. Pin every tool: a floating version turns a green pipeline
+# red overnight.
+#
+# TODO 4 (Task 5): add the two security tools, pinned exactly:
+#         bandit==1.7.10      SAST, the static analysis of app/
+#         pip-audit==2.7.3    SCA, the advisories of the dependencies
+#         Then recompile the lock file with `make lock` and commit BOTH
+#         files. This is the TP3 workflow; do not append the pins to
+#         requirements-dev.txt by hand, a lock file is generated.
+#         Check: `grep -c '^bandit==' requirements-dev.txt` prints 1.
+#
+# Keep `flask==3.0.3` in requirements.in: TP5 and the following units are
+# built on that pin, so the Flask upgrade shown in the sheet is outside
+# this kit. If `make audit` reports an advisory for Flask, record its id
+# and its Fix Versions in your report and say which pull request would
+# carry the upgrade -- never silence the gate. The add-and-remove
+# exercise of the `deps` gate is the deliberately vulnerable
+# `requests==2.19.1` pin of Task 6(b).
 -c requirements.txt
 pytest==8.3.3
 pytest-cov==5.0.0
@@ -6,3 +25,5 @@ black==24.8.0
 pre-commit==4.0.1
 pip-tools==7.6.1
 build==1.2.2
+bandit==1.7.10
+pip-audit==2.7.3

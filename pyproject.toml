@@ -7,7 +7,7 @@ name = "tasktracker-api"
 version = "0.2.0"
 description = "A simple Flask TaskTracker API for DevOps practical work"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.11"
 dependencies = ["flask==3.0.3"]
 
 [tool.setuptools.packages.find]
